@@ -1,0 +1,9 @@
+function Header() {
+  return (
+    <div>
+      <h2>WorkBot</h2>
+    </div>
+  );
+}
+
+export default Header;

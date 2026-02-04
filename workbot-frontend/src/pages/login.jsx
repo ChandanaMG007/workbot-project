@@ -1,239 +1,207 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
-  const [isLogin, setIsLogin] = useState(true);
-  const [showForgot, setShowForgot] = useState(false);
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
-    if (!isLogin && password !== confirmPassword) {
-      alert("Passwords do not match!");
-      return;
-    }
-    alert(
-      `${isLogin ? "Login" : "Sign Up"} Submitted\nEmail: ${email}\nPassword: ${password}`
-    );
+    navigate("/dashboard");
   };
 
   return (
     <div style={styles.container}>
-      {/* Left Half */}
+      {/* LEFT PANEL */}
       <div style={styles.left}>
-        <h1 style={styles.leftText}>Welcome to Enterprise Assistant</h1>
+        <h1 style={styles.heading}>Welcome to the Enterprise Assistant</h1>
+        <p style={styles.subText}>
+          Secure access to dashboards, tasks, meetings and documents
+        </p>
       </div>
 
-      {/* Right Half */}
+      {/* RIGHT PANEL */}
       <div style={styles.right}>
-        <div style={styles.card}>
-          {!showForgot ? (
-            <>
-              <h2 style={styles.title}>{isLogin ? "Login" : "Sign Up"}</h2>
-              <div style={styles.toggle}>
-                <button
-                  style={{
-                    ...styles.toggleBtn,
-                    backgroundColor: isLogin ? "#004080" : "#ffffff",
-                    color: isLogin ? "#ffffff" : "#004080",
-                  }}
-                  onClick={() => {
-                    setIsLogin(true);
-                    setShowForgot(false);
-                  }}
-                >
-                  Login
-                </button>
-                <button
-                  style={{
-                    ...styles.toggleBtn,
-                    backgroundColor: !isLogin ? "#004080" : "#ffffff",
-                    color: !isLogin ? "#ffffff" : "#004080",
-                  }}
-                  onClick={() => {
-                    setIsLogin(false);
-                    setShowForgot(false);
-                  }}
-                >
-                  Sign Up
-                </button>
-              </div>
+        <form style={styles.form} onSubmit={handleLogin}>
+          <div style={styles.logo}>🤖</div>
+          <h2 style={styles.formTitle}>Login</h2>
 
-              <form onSubmit={handleSubmit} style={styles.form}>
-                <input
-                  type="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  style={styles.input}
-                />
-                <input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  style={styles.input}
-                />
-                {!isLogin && (
-                  <input
-                    type="password"
-                    placeholder="Confirm Password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required
-                    style={styles.input}
-                  />
-                )}
-                <button type="submit" style={styles.button}>
-                  {isLogin ? "Login" : "Sign Up"}
-                </button>
-              </form>
+          <label style={styles.label}>Email</label>
+          <div style={styles.inputWrapper}>
+            <span style={styles.icon}>👤</span>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              style={styles.input}
+            />
+          </div>
 
-              {isLogin && (
-                <p
-                  style={styles.forgot}
-                  onClick={() => setShowForgot(true)}
-                >
-                  Forgot Password?
-                </p>
-              )}
-            </>
-          ) : (
-            // Forgot Password Section
-            <div style={styles.forgotSection}>
-              <h3 style={{ color: "#004080" }}>Recover Password</h3>
-              <p>Choose a recovery method:</p>
-              <button style={styles.recoveryBtn}>Send Email</button>
-              <button style={styles.recoveryBtn}>Send OTP</button>
-              <button
-                style={{ ...styles.recoveryBtn, backgroundColor: "#ccc", color: "#004080" }}
-                onClick={() => setShowForgot(false)}
-              >
-                Back
-              </button>
-            </div>
-          )}
-        </div>
+          <label style={styles.label}>Password</label>
+          <div style={styles.inputWrapper}>
+            <span style={styles.icon}>🔒</span>
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              style={styles.input}
+            />
+            <span
+              style={styles.eye}
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? "🙈" : "👁"}
+            </span>
+          </div>
+
+          <div style={styles.forgotRow}>
+            <span style={styles.forgot}>Forgot password?</span>
+          </div>
+
+          <button type="submit" style={styles.loginBtn}>
+            Login
+          </button>
+
+          <p style={styles.signupText}>
+            Don’t have an account?{" "}
+            <span style={styles.signup} onClick={() => navigate("/signup")}>
+              Sign up
+            </span>
+          </p>
+        </form>
       </div>
     </div>
   );
 }
+
+/* ================= STYLES ================= */
 
 const styles = {
   container: {
     display: "flex",
     height: "100vh",
     width: "100vw",
+    fontFamily: "Segoe UI, Roboto, Arial, sans-serif",
   },
+
   left: {
-    flex: 1,
-    backgroundColor: "#004080",
+    width: "50vw",               // 🔥 FIXED: exact half screen
+    backgroundColor: "#0b3c5d",
+    color: "white",
     display: "flex",
+    flexDirection: "column",
     justifyContent: "center",
-    alignItems: "center",
+    padding: "60px",
   },
-  leftText: {
-    color: "#ffffff",
+
+  heading: {
     fontSize: "36px",
-    fontWeight: "bold",
-    textAlign: "center",
-    padding: "20px",
+    marginBottom: "15px",
   },
+
+  subText: {
+    fontSize: "16px",
+    opacity: 0.9,
+  },
+
   right: {
-    flex: 1,
+    width: "50vw",               // 🔥 FIXED: exact half screen
     backgroundColor: "#ffffff",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
   },
-  card: {
-    width: "80%",
-    maxWidth: "400px",
-    padding: "40px",
-    borderRadius: "12px",
-    boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
+
+  form: {
+    width: "380px",
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
   },
-  title: {
-    color: "#004080",
+
+  logo: {
+    fontSize: "36px",
+    textAlign: "center",
+    marginBottom: "8px",
+  },
+
+  formTitle: {
     marginBottom: "20px",
-    fontFamily: "Arial, sans-serif",
-    fontWeight: "bold",
-    fontSize: "24px",
+    fontSize: "22px",
+    color: "#0b3c5d",
     textAlign: "center",
   },
-  toggle: {
-    display: "flex",
-    marginBottom: "25px",
-    width: "100%",
-    borderRadius: "6px",
-    overflow: "hidden",
-    boxShadow: "0 0 5px rgba(0,0,0,0.1)",
-  },
-  toggleBtn: {
-    flex: 1,
-    padding: "10px 0",
-    border: "none",
-    cursor: "pointer",
-    fontWeight: "bold",
-    fontSize: "16px",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    width: "100%",
-    alignItems: "center",
-  },
-  input: {
-    marginBottom: "20px",
-    padding: "12px",
-    fontSize: "16px",
-    borderRadius: "6px",
-    border: "1px solid #b3c6ff",
-    width: "100%",
-    boxSizing: "border-box",
-  },
-  button: {
-    padding: "12px",
-    fontSize: "16px",
-    borderRadius: "6px",
-    border: "none",
-    backgroundColor: "#004080",
-    color: "#ffffff",
-    cursor: "pointer",
-    fontWeight: "bold",
-    width: "100%",
-    marginBottom: "10px",
-  },
-  forgot: {
-    marginTop: "15px",
-    color: "#004080",
+
+  label: {
     fontSize: "14px",
-    cursor: "pointer",
+    marginBottom: "6px",
+    color: "#333",
   },
-  forgotSection: {
+
+  inputWrapper: {
     display: "flex",
-    flexDirection: "column",
     alignItems: "center",
+    border: "1px solid #ccc",
+    borderRadius: "4px",
+    padding: "8px",
+    marginBottom: "18px",
   },
-  recoveryBtn: {
-    padding: "10px",
-    width: "80%",
-    margin: "5px 0",
+
+  icon: {
+    marginRight: "8px",
+    fontSize: "16px",
+  },
+
+  input: {
+    flex: 1,
     border: "none",
-    borderRadius: "6px",
-    backgroundColor: "#004080",
-    color: "#ffffff",
+    outline: "none",
+    fontSize: "14px",
+  },
+
+  eye: {
     cursor: "pointer",
-    fontWeight: "bold",
+    fontSize: "16px",
+  },
+
+  forgotRow: {
+    textAlign: "right",
+    marginBottom: "20px",
+  },
+
+  forgot: {
+    fontSize: "13px",
+    color: "#0b3c5d",
+    cursor: "pointer",
+  },
+
+  loginBtn: {
+    padding: "12px",
+    backgroundColor: "#0b3c5d",
+    color: "white",
+    border: "none",
+    borderRadius: "4px",
+    fontSize: "15px",
+    cursor: "pointer",
+    marginBottom: "15px",
+  },
+
+  signupText: {
+    fontSize: "14px",
+    textAlign: "center",
+  },
+
+  signup: {
+    color: "#0b3c5d",
+    cursor: "pointer",
+    fontWeight: "600",
   },
 };
 
 export default Login;
-
-

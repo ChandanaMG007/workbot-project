@@ -1,0 +1,77 @@
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d0e1ff;
+}
+
+.meeting-container {
+  border: 3px solid #0a1a44;
+  border-radius: 16px;
+  padding: 25px;
+  width: 380px;
+  background: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.subtitle {
+  color: gray;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #f5f7ff;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.card input,
+.card select {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.card button {
+  width: 100%;
+  padding: 10px;
+  background: #0a1a44;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card button:hover {
+  opacity: 0.9;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.colon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.upcoming {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.upcoming h4 {
+  margin-bottom: 8px;
+}
+
+.upcoming ul {
+  padding-left: 18px;
+}

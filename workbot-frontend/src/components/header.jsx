@@ -1,9 +1,18 @@
-function Header() {
+const Header = () => {
   return (
-    <div>
-      <h2>WorkBot</h2>
+    <div style={styles.header}>
+      <h1>🤖 WorkBot</h1>
     </div>
   );
-}
+};
+
+const styles = {
+  header: {
+    marginBottom: "30px",
+    fontSize: "22px",
+    fontWeight: "bold",
+  },
+};
 
 export default Header;
+

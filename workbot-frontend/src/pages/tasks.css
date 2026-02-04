@@ -1,0 +1,162 @@
+.tasks-page {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+}
+
+.tasks-page h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #0b3c5d;
+  font-size: 28px;
+}
+
+/* ---------------- FORM ---------------- */
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.task-form input[type="text"],
+.task-form input[type="date"],
+.task-form select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  flex: 1;
+  font-size: 14px;   /* 👈 smaller font (fixes big date issue) */
+}
+
+.task-form input[type="date"] {
+  max-width: 150px; /* 👈 date looks compact */
+}
+
+.task-form button {
+  padding: 10px 16px;
+  border: none;
+  background-color: #0b3c5d;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* ---------------- TASK LIST ---------------- */
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f7ff;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  font-size: 16px;
+}
+
+/* 🔴 OVERDUE HIGHLIGHT */
+.task-list li.overdue {
+  border-left: 6px solid #ff3b3b;
+  background-color: #ffecec;
+}
+
+/* ---------------- LEFT SIDE ---------------- */
+
+.task-list li .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-list li .title {
+  font-weight: 500;
+}
+
+/* ---------------- RIGHT SIDE ---------------- */
+
+.task-list li .right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 📅 DEADLINE STYLE (SMALLER) */
+.task-list li .deadline {
+  font-size: 12px;     /* 👈 smaller date */
+  color: #555;
+  background: #eef1ff;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* ---------------- TAGS ---------------- */
+
+.task-list li .tag,
+.task-list li .priority {
+  font-size: 13px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: white;
+}
+
+.tag.work {
+  background-color: #4cafef;
+}
+
+.tag.personal {
+  background-color: #ff8da1;
+}
+
+.tag.urgent {
+  background-color: #f44336;
+}
+
+/* ---------------- PRIORITY COLORS ---------------- */
+
+.priority.low {
+  background-color: #90ee90;
+}
+
+.priority.medium {
+  background-color: #ffa500;
+}
+
+.priority.high {
+  background-color: #ff4500;
+}
+
+/* ---------------- DELETE ---------------- */
+
+.delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ---------------- CLEAR BUTTON ---------------- */
+
+.clear-btn {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: none;
+  background-color: #0b3c5d;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  font-size: 15px;
+}

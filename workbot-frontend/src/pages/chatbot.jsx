@@ -47,17 +47,20 @@ function Chatbot() {
     })
       .then(res => res.json())
       .then(data => {
-        const botMsg = { sender: "bot", text: data.reply };
+  const botMsg = { sender: "bot", text: data.reply };
 
-        // Only append bot reply, don't re-add userMsg
-        setChats(prev =>
-          prev.map(chat =>
-            chat.id === currentChatId
-              ? { ...chat, messages: [...chat.messages, botMsg] }
-              : chat
-          )
-        );
-      })
+  setChats(prev =>
+    prev.map(chat => {
+      if (chat.id === currentChatId) {
+        return {
+          ...chat,
+          messages: [...chat.messages, botMsg]
+        };
+      }
+      return chat;
+    })
+  );
+})
       .catch(() => {
         const botMsg = { sender: "bot", text: "Server error 😢" };
         setChats(prev =>

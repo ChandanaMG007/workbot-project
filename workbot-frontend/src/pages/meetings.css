@@ -3,71 +3,132 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #d0e1ff;
+  background: #e3f0ff;
+  padding: 40px 20px;
 }
 
-.meeting-container {
-  border: 3px solid #0a1a44;
-  border-radius: 16px;
-  padding: 25px;
-  width: 360px;
-  background: white;
+.meeting-grid {
+  display: flex;
+  gap: 40px;
+  max-width: 900px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+/* Left box: pastel blue */
+.schedule-box {
+  flex: 1;
+  background: #cce5ff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
   font-family: Arial, sans-serif;
+}
+
+.schedule-box h2 {
   text-align: center;
+  margin-bottom: 25px;
 }
 
-.subtitle {
-  color: gray;
-  margin-bottom: 20px;
+/* Right box: pastel green */
+.upcoming-box {
+  flex: 1;
+  background: #d4edda;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  font-family: Arial, sans-serif;
 }
 
-.card {
-  background: #f5f7ff;
-  padding: 15px;
-  border-radius: 12px;
+.upcoming-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
 }
 
-.card input,
-.card select {
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+/* Schedule inputs */
+.card.schedule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.card button {
-  width: 100%;
-  padding: 10px;
-  background: #0a1a44;
-  color: white;
+.card.schedule-card input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #bbb;
+  font-size: 15px;
+}
+
+.card.schedule-card button {
+  padding: 12px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: bold;
   cursor: pointer;
+  background: #0a1a44;
+  color: white;
+  font-size: 16px;
 }
 
-.card button:hover {
+.card.schedule-card button:hover {
   opacity: 0.9;
 }
 
-.upcoming {
-  margin-top: 20px;
+/* Table for upcoming meetings */
+.meetings-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.meetings-table th,
+.meetings-table td {
+  padding: 12px 15px;
+  border: 1px solid #a8d5ba;
   text-align: left;
 }
 
-.upcoming ul {
-  padding-left: 18px;
-}
-
-.time-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.colon {
-  font-size: 18px;
+.meetings-table th {
+  background: #b3e6c1;
   font-weight: bold;
+}
+
+.meetings-table td {
+  background: #e6f7ef;
+}
+
+.meetings-table td:first-child {
+  font-weight: 500;
+}
+
+.meetings-table td:nth-child(3) {
+  font-style: italic;
+  text-align: center;
+}
+
+.delete-cell {
+  text-align: center;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.1s;
+}
+
+.delete-btn:hover {
+  transform: scale(1.2);
+  color: red;
+}
+
+/* Responsive vertical centering */
+@media (min-width: 768px) {
+  .page-wrapper {
+    align-items: center;
+  }
 }

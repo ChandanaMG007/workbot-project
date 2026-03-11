@@ -1,50 +1,75 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
   const navigate = useNavigate();
   const [showNotifications, setShowNotifications] = useState(false);
 
+
+  
+
+
+  // 🔹 TEMP DATA (will come from backend later)
+  const [role, setRole] = useState("Employee");
+const [pendingTasks, setPendingTasks] = useState(0);
+const [upcomingMeeting, setUpcomingMeeting] = useState("No upcoming meetings");
+
+
   const notifications = [
-    "🎉 Pongal celebration on Jan 15",
-    "📅 Team meeting today at 3:00 PM",
-    "📝 Submit weekly status report",
+    "🎉 Pongal Celebration on Jan 15",
+    "📅 Team Meeting Today at 3:00 PM",
+    "📝 Submit Weekly Status Report",
   ];
+
+  // 🔹 Simulating backend data fetch
+  useEffect(() => {
+  const userId = localStorage.getItem("user_id");
+
+  fetch(`http://127.0.0.1:5000/dashboard-data/${userId}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+        setRole(data.role.charAt(0).toUpperCase() + data.role.slice(1));
+        setPendingTasks(data.pending_tasks);
+        setUpcomingMeeting(data.upcoming_meeting);
+      }
+    });
+}, []);
+
+
 
   return (
     <div style={styles.container}>
-      {/* sidebar */}
+      {/* Sidebar */}
       <div style={styles.sidebar}>
-        <h2 style={styles.logo}>workbot</h2>
+        <h2 style={styles.logo}>WorkBot</h2>
 
         <div style={styles.menu}>
-          <p style={styles.active} onClick={() => navigate("/dashboard")}>
-            dashboard
-          </p>
+          <p style={styles.active}>Dashboard</p>
           <p style={styles.menuitem} onClick={() => navigate("/meetings")}>
-            meetings
+            Meetings
           </p>
           <p style={styles.menuitem} onClick={() => navigate("/tasks")}>
-            tasks
+            Tasks
           </p>
           <p style={styles.menuitem} onClick={() => navigate("/announcements")}>
-            announcements
+            Announcements
           </p>
         </div>
 
         <div style={styles.bottommenu}>
           <p style={styles.menuitem} onClick={() => navigate("/profile")}>
-            profile
+            Profile
           </p>
           <p style={styles.menuitem} onClick={() => navigate("/")}>
-            logout
+            Logout
           </p>
         </div>
       </div>
 
-      {/* main content */}
+      {/* Main */}
       <div style={styles.main}>
-        {/* top bar */}
+        {/* Top Bar */}
         <div style={styles.topbar}>
           <div
             style={styles.notification}
@@ -56,26 +81,25 @@ function Dashboard() {
 
           {showNotifications && (
             <div style={styles.notificationBox}>
-              <h4 style={{ marginBottom: "10px" }}>Notifications</h4>
+              <h4>Notifications</h4>
               {notifications.map((note, i) => (
-                <p key={i} style={styles.notificationItem}>
-                  {note}
-                </p>
+                <p key={i} style={styles.notificationItem}>{note}</p>
               ))}
             </div>
           )}
         </div>
 
-        <h1 style={styles.heading}>dashboard</h1>
+        <h1 style={styles.heading}>Dashboard</h1>
 
         <div style={styles.cards}>
-          <Card title="your role" value="employee" />
-          <Card title="upcoming meetings" value="team sync · today 3:00 pm" />
-          <Card title="pending tasks" value="1" />
-          <Card title="wellness status" value="❤️ great!" />
+          <Card title="Your Role" value={role} />
+          <Card title="Upcoming Meeting" value={upcomingMeeting} />
+          <Card title="Pending Tasks" value={pendingTasks} />
+
+          <Card title="Wellness Status" value="❤️ Great" />
         </div>
 
-        {/* chatbot button */}
+        {/* Chatbot */}
         <div style={styles.chatbot} onClick={() => navigate("/chatbot")}>
           💬
         </div>
@@ -115,18 +139,13 @@ const styles = {
   menu: { display: "flex", flexDirection: "column", gap: "15px" },
   bottommenu: { display: "flex", flexDirection: "column", gap: "15px" },
 
-  menuitem: {
-    cursor: "pointer",
-    opacity: 0.8,
-    transition: "0.2s",
-  },
+  menuitem: { cursor: "pointer", opacity: 0.85 },
 
   active: {
     backgroundColor: "#1e3a8a",
     padding: "10px",
     borderRadius: "6px",
     fontWeight: "600",
-    cursor: "pointer",
   },
 
   main: {
@@ -168,7 +187,6 @@ const styles = {
     padding: "15px",
     borderRadius: "10px",
     boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-    zIndex: 10,
   },
 
   notificationItem: {
@@ -205,8 +223,8 @@ const styles = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    cursor: "pointer",
     fontSize: "24px",
+    cursor: "pointer",
   },
 };
 

@@ -8,10 +8,26 @@ function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  const handleLogin = async (e) => {
+  e.preventDefault();
+
+  const res = await fetch("http://127.0.0.1:5000/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const data = await res.json();
+
+  if (data.status === "success") {
+    localStorage.setItem("user", JSON.stringify(data.user));
     navigate("/dashboard");
-  };
+  } else {
+    alert(data.message);
+  }
+};
+
+
 
   return (
     <div style={styles.container}>
